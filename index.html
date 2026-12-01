@@ -126,6 +126,19 @@ body.sel .cover,body.sel .foot,body.sel main>*:not(section.pick){display:none!im
 body.sel section.pick>h3,body.sel section.pick>h4{break-before:auto}
 body.sel section.pick~section.pick>h3,body.sel section.pick~section.pick>h4{break-before:page}
 }
+.fbar{display:none}
+body.focus .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.fbar a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.fpos{font-weight:800;margin:0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.focus .cover,body.focus nav.toc,body.focus details.mtoc,body.focus details.picker,body.focus .foot,body.focus main>*:not(section.on):not(.fbar){display:none!important}
+body.focus .layout{grid-template-columns:minmax(0,1fr);padding-top:8px}
+body.focus main{max-width:900px;margin:0 auto;width:100%}
+body.focus section.on>h3,body.focus section.on>h4{margin-top:16px}
+@media(max-width:600px){.fbar .btn{padding:0 10px;font-size:14px}}
+@media print{
+.fbar{display:none!important}
+body.focus section.on>h3,body.focus section.on>h4{break-before:auto}
+}
 </style></head><body>
 <header class="cover gut"><div class="wrap">
 <div class="top"><div><h1>성균관대 자유전공계열·글로벌AI융합학부<br>면접 기출·예상문제집</h1><div class="lead"><p>이 문제집은 성균관대 학생부종합(성균인재) <strong>자유전공계열·글로벌AI융합학부</strong> 면접 대비용입니다. 입학처가 공개한 두 모집단위의 기출 2문항(2025·2026학년도) 원문과 예시답안, 제시문 배경 사상 분석, 그리고 기출 형식을 그대로 따른 예상문제 30세트를 담았습니다.</p></div></div>
@@ -136,6 +149,7 @@ body.sel section.pick~section.pick>h3,body.sel section.pick~section.pick>h4{brea
 <div class="gut"><div class="wrap layout">
 <nav class="toc" aria-label="목차"><a class="n2" href="#s0">이용 안내</a><a class="n2" href="#s1">Part 1. 기출 분석 (2025·2026학년도)</a><a class="n3" href="#h2">연도별 출제 형식</a><a class="n3" href="#h3">출제 경향과 평가 포인트</a><a class="n3" href="#h4">기출 제시문 배경 사상 분석</a><a class="n3" href="#h5">자주 나올 관점 6유형</a><a class="n3" href="#h6">공통 답변 틀</a><a class="n2" href="#s7">Part 2. 기출문제 원문 + 예시답안</a><a class="n3" href="#h8">2026학년도 (2025년 11월 시행)</a><a class="n3" href="#h10">2025학년도 (2024년 10~12월 시행)</a><a class="n2" href="#s12">Part 3. 예상문제 30세트 (제시문형)</a><a class="n2" href="#s43">부록. 실전 대비</a><a class="n3" href="#h44">12.6.(일) 면접까지 D-5 연습 루틴</a><a class="n3" href="#h45">공통 꼬리질문 15개</a><a class="n3" href="#h46">면접 전 체크리스트</a><a class="n3" href="#h47">출처</a><div class="chips"><a href="#a-1">1</a><a href="#a-2">2</a><a href="#a-3">3</a><a href="#a-4">4</a><a href="#a-5">5</a><a href="#a-6">6</a><a href="#a-7">7</a><a href="#a-8">8</a><a href="#a-9">9</a><a href="#a-10">10</a><a href="#a-11">11</a><a href="#a-12">12</a><a href="#a-13">13</a><a href="#a-14">14</a><a href="#a-15">15</a><a href="#a-16">16</a><a href="#a-17">17</a><a href="#a-18">18</a><a href="#a-19">19</a><a href="#a-20">20</a><a href="#a-21">21</a><a href="#a-22">22</a><a href="#a-23">23</a><a href="#a-24">24</a><a href="#a-25">25</a><a href="#a-26">26</a><a href="#a-27">27</a><a href="#a-28">28</a><a href="#a-29">29</a><a href="#a-30">30</a></div></nav>
 <main>
+<div class="fbar" id="fbar"><a class="btn ghost" href="#all">← 전체 보기</a><a class="btn ghost" id="fprev" href="#">◀ 이전</a><span class="fpos" id="fpos"></span><a class="btn ghost" id="fnext" href="#">다음 ▶</a></div>
 <details class="picker"><summary>문항 골라 인쇄하기</summary><p class="ph">인쇄할 문항을 고르세요. 고른 문항만 A4 한 장에 한 문항씩 인쇄됩니다.</p><div class="pgrid"><label><input type="checkbox" value="2025 기출"> 2025 기출</label><label><input type="checkbox" value="2026 기출"> 2026 기출</label><label><input type="checkbox" value="A-1"> A-1</label><label><input type="checkbox" value="A-2"> A-2</label><label><input type="checkbox" value="A-3"> A-3</label><label><input type="checkbox" value="A-4"> A-4</label><label><input type="checkbox" value="A-5"> A-5</label><label><input type="checkbox" value="A-6"> A-6</label><label><input type="checkbox" value="A-7"> A-7</label><label><input type="checkbox" value="A-8"> A-8</label><label><input type="checkbox" value="A-9"> A-9</label><label><input type="checkbox" value="A-10"> A-10</label><label><input type="checkbox" value="A-11"> A-11</label><label><input type="checkbox" value="A-12"> A-12</label><label><input type="checkbox" value="A-13"> A-13</label><label><input type="checkbox" value="A-14"> A-14</label><label><input type="checkbox" value="A-15"> A-15</label><label><input type="checkbox" value="A-16"> A-16</label><label><input type="checkbox" value="A-17"> A-17</label><label><input type="checkbox" value="A-18"> A-18</label><label><input type="checkbox" value="A-19"> A-19</label><label><input type="checkbox" value="A-20"> A-20</label><label><input type="checkbox" value="A-21"> A-21</label><label><input type="checkbox" value="A-22"> A-22</label><label><input type="checkbox" value="A-23"> A-23</label><label><input type="checkbox" value="A-24"> A-24</label><label><input type="checkbox" value="A-25"> A-25</label><label><input type="checkbox" value="A-26"> A-26</label><label><input type="checkbox" value="A-27"> A-27</label><label><input type="checkbox" value="A-28"> A-28</label><label><input type="checkbox" value="A-29"> A-29</label><label><input type="checkbox" value="A-30"> A-30</label></div><div class="prow"><button class="btn ghost" type="button" id="pall">전체 선택</button><button class="btn ghost" type="button" id="pnone">선택 해제</button><button class="btn" type="button" id="pgo">선택한 문항 인쇄 (0개)</button></div></details>
 <details class="mtoc"><summary>목차</summary><nav><a class="n2" href="#s0">이용 안내</a><a class="n2" href="#s1">Part 1. 기출 분석 (2025·2026학년도)</a><a class="n3" href="#h2">연도별 출제 형식</a><a class="n3" href="#h3">출제 경향과 평가 포인트</a><a class="n3" href="#h4">기출 제시문 배경 사상 분석</a><a class="n3" href="#h5">자주 나올 관점 6유형</a><a class="n3" href="#h6">공통 답변 틀</a><a class="n2" href="#s7">Part 2. 기출문제 원문 + 예시답안</a><a class="n3" href="#h8">2026학년도 (2025년 11월 시행)</a><a class="n3" href="#h10">2025학년도 (2024년 10~12월 시행)</a><a class="n2" href="#s12">Part 3. 예상문제 30세트 (제시문형)</a><a class="n2" href="#s43">부록. 실전 대비</a><a class="n3" href="#h44">12.6.(일) 면접까지 D-5 연습 루틴</a><a class="n3" href="#h45">공통 꼬리질문 15개</a><a class="n3" href="#h46">면접 전 체크리스트</a><a class="n3" href="#h47">출처</a><div class="chips"><a href="#a-1">1</a><a href="#a-2">2</a><a href="#a-3">3</a><a href="#a-4">4</a><a href="#a-5">5</a><a href="#a-6">6</a><a href="#a-7">7</a><a href="#a-8">8</a><a href="#a-9">9</a><a href="#a-10">10</a><a href="#a-11">11</a><a href="#a-12">12</a><a href="#a-13">13</a><a href="#a-14">14</a><a href="#a-15">15</a><a href="#a-16">16</a><a href="#a-17">17</a><a href="#a-18">18</a><a href="#a-19">19</a><a href="#a-20">20</a><a href="#a-21">21</a><a href="#a-22">22</a><a href="#a-23">23</a><a href="#a-24">24</a><a href="#a-25">25</a><a href="#a-26">26</a><a href="#a-27">27</a><a href="#a-28">28</a><a href="#a-29">29</a><a href="#a-30">30</a></div></nav></details>
 
@@ -384,5 +398,13 @@ const pa=document.getElementById('pall'),pn=document.getElementById('pnone');
 if(pa)pa.addEventListener('click',()=>{boxes.forEach(x=>x.checked=true);cnt();});
 if(pn)pn.addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);cnt();});
 if(pgo)pgo.addEventListener('click',()=>printOnly(boxes.filter(x=>x.checked).map(x=>x.value)));}
+
+{const secs=[...document.querySelectorAll('section.q')],B=document.body,pos=document.getElementById('fpos'),pv=document.getElementById('fprev'),nx=document.getElementById('fnext');
+const hid=s=>s.querySelector('h3,h4').id;
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h?document.getElementById(h):null;const sec=el?el.closest('section.q'):null;
+if(sec&&el===sec.querySelector('h3,h4')){const i=secs.indexOf(sec);B.classList.add('focus');secs.forEach(s=>s.classList.toggle('on',s===sec));pos.textContent=sec.dataset.n+' ('+(i+1)+'/'+secs.length+')';
+pv.href='#'+hid(secs[(i-1+secs.length)%secs.length]);nx.href='#'+hid(secs[(i+1)%secs.length]);window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),50);}
+else{const was=B.classList.contains('focus');B.classList.remove('focus');secs.forEach(s=>s.classList.remove('on'));if(el)el.scrollIntoView();else if(was||h==='all')window.scrollTo(0,0);}};
+window.addEventListener('hashchange',route);route();}
 </script>
 </body></html>
