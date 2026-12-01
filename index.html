@@ -365,7 +365,7 @@ body.focus section.on>h3,body.focus section.on>h4{break-before:auto}
 <h3 id="h47">출처</h3>
 <ul><li>성균관대학교 입학처, 「2023~2026학년도 수시모집 학생부종합전형 면접시험 기출 문항 안내」 PDF 4건 (프로젝트 폴더 &#x27;성균인재&#x27;)</li><li><a href="https://admission.skku.edu/upload/guide/20250710145541Q5X58D.pdf">성균관대 2026학년도 학부 신입학 수시모집요강</a> (p.4, 5, 9, 29, 30)</li><li><a href="https://admission.skku.edu/upload/guide/202606260919067KYXZW.pdf">성균관대 2027학년도 수시모집 학생 모집 안내</a> (p.4, 5, 8, 9)</li></ul>
 <p>예상문제와 예시답안은 위 기출의 형식을 바탕으로 새로 작성한 학습 자료이며, 성균관대가 발표한 문항이나 공식 답안이 아닙니다.</p>
-<p class="foot">개인 학습용 자료입니다. 기출 원문은 성균관대 입학처 공개 PDF에서 옮겼으며, 예상문제와 예시답안은 이 문서에서 새로 작성한 것입니다.</p>
+<p class="foot">버전 2026.12.2 (문항 하나만 보기·문항별 인쇄 포함) · 개인 학습용 자료입니다. 기출 원문은 성균관대 입학처 공개 PDF에서 옮겼으며, 예상문제와 예시답안은 이 문서에서 새로 작성한 것입니다.</p>
 </main></div></div>
 <div class="timer" id="timer" role="timer" aria-live="off"><span class="lab" id="tlab">답변 준비 5분</span><output id="tout">5:00</output><button class="btn" id="tgo" type="button">시작</button><button class="btn ghost" id="treset" type="button" aria-label="5분으로 초기화">초기화</button></div>
 <script>
@@ -401,10 +401,12 @@ if(pgo)pgo.addEventListener('click',()=>printOnly(boxes.filter(x=>x.checked).map
 
 {const secs=[...document.querySelectorAll('section.q')],B=document.body,pos=document.getElementById('fpos'),pv=document.getElementById('fprev'),nx=document.getElementById('fnext');
 const hid=s=>s.querySelector('h3,h4').id;
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h?document.getElementById(h):null;const sec=el?el.closest('section.q'):null;
+const route=(forced)=>{const h=typeof forced==='string'?forced:decodeURIComponent(location.hash.slice(1));const el=h?document.getElementById(h):null;const sec=el?el.closest('section.q'):null;
 if(sec&&el===sec.querySelector('h3,h4')){const i=secs.indexOf(sec);B.classList.add('focus');secs.forEach(s=>s.classList.toggle('on',s===sec));pos.textContent=sec.dataset.n+' ('+(i+1)+'/'+secs.length+')';
 pv.href='#'+hid(secs[(i-1+secs.length)%secs.length]);nx.href='#'+hid(secs[(i+1)%secs.length]);window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),50);}
 else{const was=B.classList.contains('focus');B.classList.remove('focus');secs.forEach(s=>s.classList.remove('on'));if(el)el.scrollIntoView();else if(was||h==='all')window.scrollTo(0,0);}};
-window.addEventListener('hashchange',route);route();}
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;e.preventDefault();try{history.pushState(null,'','#'+id);}catch(err){}route(id);});
+route();}
 </script>
 </body></html>
